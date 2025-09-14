@@ -891,31 +891,8 @@ export default function CoverEditor() {
             </TabsContent>
 
             <TabsContent value="actions" className="space-y-4 mt-4">
-              {/* Style Templates */}
-              <div className="space-y-3">
-                <Label className="text-sm font-medium">Style Templates</Label>
-                <div className="grid grid-cols-1 gap-2">
-                  {Object.entries(PRESET_TEMPLATES).map(([key, preset]) => (
-                    <Button
-                      key={key}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => applyPreset(key)}
-                      className="justify-start text-xs"
-                    >
-                      {preset.name}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-
-              <Separator />
-
               {/* Quick Actions */}
               <div className="space-y-3">
-                <Button onClick={() => applyPreset()} className="w-full">
-                  Apply Default Preset
-                </Button>
                 <Button variant="outline" onClick={exportImage} className="w-full">
                   <Download className="w-4 h-4 mr-2" />
                   Export PNG
