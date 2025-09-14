@@ -573,12 +573,46 @@ export default function CoverEditor() {
           <Separator />
 
           <Tabs defaultValue="background" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
+              <TabsTrigger value="templates">Style</TabsTrigger>
               <TabsTrigger value="background">BG</TabsTrigger>
               <TabsTrigger value="text">Text</TabsTrigger>
               <TabsTrigger value="logo">Logo</TabsTrigger>
               <TabsTrigger value="actions">More</TabsTrigger>
             </TabsList>
+
+            <TabsContent value="templates" className="space-y-4 mt-4">
+              {/* Preset Templates */}
+              <div className="space-y-3">
+                <Label className="text-sm font-medium mb-2 block">Instagram Story Templates</Label>
+                <div className="grid grid-cols-1 gap-2">
+                  {Object.entries(PRESET_TEMPLATES).map(([key, preset]) => (
+                    <Button
+                      key={key}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => applyPreset(key)}
+                      className="justify-start text-xs h-12 p-3"
+                    >
+                      <div className="text-left">
+                        <div className="font-medium">{preset.name}</div>
+                        <div className="text-gray-500 text-xs truncate">
+                          {preset.headline.text.substring(0, 40)}...
+                        </div>
+                      </div>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="space-y-2">
+                <Button onClick={() => applyPreset()} variant="outline" className="w-full">
+                  Default Template
+                </Button>
+              </div>
+            </TabsContent>
 
             <TabsContent value="background" className="space-y-4 mt-4">
               {/* Background Image */}
