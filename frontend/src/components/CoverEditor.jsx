@@ -453,8 +453,9 @@ export default function CoverEditor() {
                   letterSpacing: `${state.headline.letterSpacing}em`,
                   textAlign: state.headline.textAlign,
                   textTransform: state.headline.uppercase ? 'uppercase' : 'none',
-                  textShadow: state.headline.dropShadow ? '2px 2px 4px rgba(0,0,0,0.8)' : 'none',
-                  WebkitTextStroke: state.headline.outline > 0 ? `${state.headline.outline}px white` : 'none'
+                  textShadow: state.headline.dropShadow ? '2px 2px 8px rgba(0,0,0,0.9), 0px 0px 16px rgba(0,0,0,0.7)' : 'none',
+                  WebkitTextStroke: state.headline.outline > 0 ? `${state.headline.outline}px white` : 'none',
+                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
                 }}
               >
                 {state.headline.text}
@@ -481,8 +482,9 @@ export default function CoverEditor() {
                   letterSpacing: `${state.subheadline.letterSpacing}em`,
                   textAlign: state.subheadline.textAlign,
                   textTransform: state.subheadline.uppercase ? 'uppercase' : 'none',
-                  textShadow: state.subheadline.dropShadow ? '1px 1px 2px rgba(0,0,0,0.8)' : 'none',
-                  WebkitTextStroke: state.subheadline.outline > 0 ? `${state.subheadline.outline}px white` : 'none'
+                  textShadow: state.subheadline.dropShadow ? '1px 1px 4px rgba(0,0,0,0.8), 0px 0px 8px rgba(0,0,0,0.6)' : 'none',
+                  WebkitTextStroke: state.subheadline.outline > 0 ? `${state.subheadline.outline}px white` : 'none',
+                  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
                 }}
               >
                 {state.subheadline.text}
