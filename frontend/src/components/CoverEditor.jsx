@@ -331,28 +331,49 @@ export default function CoverEditor() {
     }
   }, [state.aspectRatio]);
 
-  const applyPreset = useCallback(() => {
+  const applyPreset = useCallback((presetKey = null) => {
+    if (!presetKey) {
+      // Default preset
+      setState(prev => ({
+        ...prev,
+        overlay: { color: '#000000', opacity: 65, gradient: false },
+        headline: {
+          ...prev.headline,
+          fontSize: 44,
+          fontWeight: 800,
+          position: { x: 50, y: 72 },
+          dropShadow: true,
+          uppercase: true
+        },
+        subheadline: {
+          ...prev.subheadline,
+          fontSize: 14,
+          position: { x: 50, y: 84 }
+        },
+        logo: {
+          ...prev.logo,
+          position: { x: 50, y: 94 },
+          size: 60
+        }
+      }));
+      return;
+    }
+
+    const preset = PRESET_TEMPLATES[presetKey];
+    if (!preset) return;
+
     setState(prev => ({
       ...prev,
-      overlay: { color: '#000000', opacity: 65, gradient: false },
+      overlay: preset.overlay,
       headline: {
         ...prev.headline,
-        fontSize: 44,
-        fontWeight: 800,
-        position: { x: 50, y: 72 },
-        dropShadow: true,
-        uppercase: true
+        ...preset.headline
       },
       subheadline: {
         ...prev.subheadline,
-        fontSize: 14,
-        position: { x: 50, y: 84 }
+        ...preset.subheadline
       },
-      logo: {
-        ...prev.logo,
-        position: { x: 50, y: 94 },
-        size: 60
-      }
+      footerText: preset.footerText
     }));
   }, []);
 
