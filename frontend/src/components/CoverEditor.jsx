@@ -61,6 +61,125 @@ const DEFAULT_STATE = {
   showGuides: false
 };
 
+const PRESET_TEMPLATES = {
+  elonMusk: {
+    name: "Elon Musk Style",
+    overlay: { color: '#000000', opacity: 75, gradient: false },
+    headline: {
+      text: "THIS IS WHAT ELON MUSK COULD BUY WITH HIS",
+      fontSize: 44,
+      fontWeight: 900,
+      lineHeight: 1.0,
+      letterSpacing: -0.01,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 72 }
+    },
+    subheadline: {
+      text: "$420.2 BILLION NET WORTH",
+      fontSize: 32,
+      fontWeight: 800,
+      lineHeight: 1.1,
+      letterSpacing: -0.01,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 84 }
+    },
+    footerText: "Wealth"
+  },
+  asapRocky: {
+    name: "ASAP Rocky Style",
+    overlay: { color: '#000000', opacity: 70, gradient: true },
+    headline: {
+      text: "ASAP ROCKY'S CUSTOM MERCEDES-BENZ 190E",
+      fontSize: 38,
+      fontWeight: 800,
+      lineHeight: 1.1,
+      letterSpacing: -0.02,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 78 }
+    },
+    subheadline: {
+      text: "LOOKS INSANE",
+      fontSize: 28,
+      fontWeight: 900,
+      lineHeight: 1.0,
+      letterSpacing: 0,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 88 }
+    },
+    footerText: ""
+  },
+  healthTip: {
+    name: "Health Tip Style",
+    overlay: { color: '#1a1a1a', opacity: 65, gradient: false },
+    headline: {
+      text: "ONE 'LAZY DAY' A WEEK CAN CUT STRESS, LOWER BLOOD PRESSURE,",
+      fontSize: 32,
+      fontWeight: 700,
+      lineHeight: 1.2,
+      letterSpacing: -0.01,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 78 }
+    },
+    subheadline: {
+      text: "AND HELP YOU LIVE LONGER",
+      fontSize: 28,
+      fontWeight: 700,
+      lineHeight: 1.2,
+      letterSpacing: -0.01,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 88 }
+    },
+    footerText: "Health"
+  },
+  discord: {
+    name: "Discord Success Style",
+    overlay: { color: '#000000', opacity: 68, gradient: false },
+    headline: {
+      text: "THIS GAMER WAS PISSED OFF TALKING TO FRIENDS, SO HE BUILT A SIMPLE",
+      fontSize: 36,
+      fontWeight: 800,
+      lineHeight: 1.1,
+      letterSpacing: -0.02,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 72 }
+    },
+    subheadline: {
+      text: "SOLUTION THAT BECAME A $15 BILLION COMPANY",
+      fontSize: 24,
+      fontWeight: 700,
+      lineHeight: 1.2,
+      letterSpacing: -0.01,
+      textAlign: 'center',
+      uppercase: true,
+      dropShadow: true,
+      outline: 0,
+      position: { x: 50, y: 85 }
+    },
+    footerText: "SWIPE"
+  }
+};
+
 export default function CoverEditor() {
   const [state, setState] = useState(() => {
     const saved = localStorage.getItem('coverEditorState');
